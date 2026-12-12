@@ -1,4 +1,4 @@
-# Bintang Ardia Putra | Personal Portfolio
+# Personal Portfolio
 
 Personal portfolio website milik Bintang Ardia Putra, siswa SMK Negeri 2 Pangkalpinang jurusan Teknik Jaringan Komputer dan Telekomunikasi (TJKT).
 
