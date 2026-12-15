@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Membangun Home Server Menggunakan Debian 13 | Bintang Ardia Putra</title>
+  <meta name="description" content="Langkah dasar mengubah laptop lama menjadi server rumah dengan Debian 13: instalasi, SSH, dan layar tertutup.">
+  <meta name="author" content="Bintang Ardia Putra">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#080D19">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://server.tail311e13.ts.net/blog/membangun-home-server-debian-13/">
+  <meta property="og:url" content="https://server.tail311e13.ts.net/blog/membangun-home-server-debian-13/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Blog Bintang Ardia Putra">
+  <meta property="og:title" content="Membangun Home Server Menggunakan Debian 13 | Bintang Ardia Putra">
+  <meta property="og:description" content="Langkah dasar mengubah laptop lama menjadi server rumah dengan Debian 13: instalasi, SSH, dan layar tertutup.">
+  <meta property="og:image" content="https://server.tail311e13.ts.net/blog/images/membangun-home-server-debian-13.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Membangun Home Server Menggunakan Debian 13 | Bintang Ardia Putra">
+  <meta name="twitter:description" content="Langkah dasar mengubah laptop lama menjadi server rumah dengan Debian 13: instalasi, SSH, dan layar tertutup.">
+  <meta name="twitter:image" content="https://server.tail311e13.ts.net/blog/images/membangun-home-server-debian-13.png">
+  <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/images/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Membangun Home Server Menggunakan Debian 13","description":"Langkah dasar mengubah laptop lama menjadi server rumah dengan Debian 13: instalasi, SSH, dan layar tertutup.","datePublished":"2026-12-14","inLanguage":"id","articleSection":["Linux & Server","Hardware","Personal Projects"],"author":{"@type":"Person","name":"Bintang Ardia Putra"},"url":"https://server.tail311e13.ts.net/blog/membangun-home-server-debian-13/","image":"https://server.tail311e13.ts.net/blog/images/membangun-home-server-debian-13.png"}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../vendor/lenis.css">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../blog/blog.css">
+</head>
+<body class="blog-page">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a class="brand" href="../../#home" aria-label="Bintang Ardia Putra, ke beranda"><span class="brand-mark">A.</span><span>ARDIA<span class="brand-dot">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+      <div class="nav-links" id="nav-links">
+        <a href="../../#home" class="nav-link">Home</a>
+        <a href="../../#about" class="nav-link">About</a>
+        <a href="../../#projects" class="nav-link">Projects</a>
+        <a href="../../#skills" class="nav-link">Skills</a>
+        <a href="../../#tools" class="nav-link">Tools</a>
+        <a href="../../#experience" class="nav-link">Experience</a>
+        <a href="../../#learning" class="nav-link">Learning</a>
+        <a href="../../blog/" class="nav-link active" aria-current="page">Blog</a>
+        <a href="../../#contact" class="nav-link nav-contact">Let's Talk <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+<article class="container article">
+  <header class="article-head">
+    <a class="article-back" href="../"><span aria-hidden="true">←</span> Kembali ke Blog</a>
+    <h1>Membangun Home Server Menggunakan Debian 13</h1>
+    <p class="post-meta"><a class="post-cat" href="../?kategori=linux-server">Linux &amp; Server</a><a class="post-cat" href="../?kategori=hardware">Hardware</a><a class="post-cat" href="../?kategori=personal-projects">Personal Projects</a><time datetime="2026-12-14">14 Desember 2026</time><span>2 menit baca</span></p>
+  </header>
+  <img class="article-cover" src="../../blog/images/home-server-cover.webp" alt="Ilustrasi laptop lama dengan Debian 13 yang terhubung ke server rumah" width="1200" height="630" fetchpriority="high">
+  <div class="article-layout has-toc">
+    <details class="toc" open><summary>Daftar isi</summary><nav aria-label="Daftar isi"><ol><li class="lv2"><a href="#persiapan">Persiapan</a></li><li class="lv2"><a href="#instalasi-debian">Instalasi Debian</a></li><li class="lv2"><a href="#akses-lewat-ssh">Akses lewat SSH</a></li><li class="lv2"><a href="#agar-tetap-menyala-saat-layar-ditutup">Agar tetap menyala saat layar ditutup</a></li><li class="lv2"><a href="#langkah-berikutnya">Langkah berikutnya</a></li></ol></nav></details>
+    <div class="prose">
+<p>Laptop lama masih bisa berguna sebagai server kecil untuk belajar Linux, berbagi file, dan mencoba layanan. Baterainya juga membantu saat listrik padam sebentar, asalkan kondisinya masih sehat.</p>
+<h2 id="persiapan">Persiapan</h2>
+<ul><li>Laptop atau PC, sebaiknya dengan RAM minimal 2 GB.</li><li>Flashdisk untuk installer Debian 13 (Trixie) dari debian.org.</li><li>Kabel LAN ke router agar koneksi lebih stabil.</li><li>Cadangan data, karena instalasi dapat menghapus isi disk.</li></ul>
+<figure>
+<a href="../images/home-server-architecture.webp"><img src="../images/home-server-architecture.webp" alt="Diagram laptop klien terhubung lewat router LAN ke server Debian 13 dengan SSH, Samba, Tailscale, CasaOS, dan penyimpanan" width="1200" height="630" loading="lazy" decoding="async"></a>
+<figcaption>Ilustrasi: gambaran arsitektur home server beserta layanannya.</figcaption>
+</figure>
+<h2 id="instalasi-debian">Instalasi Debian</h2>
+<p>Boot dari flashdisk, ikuti installer, lalu pada pilihan software centang <strong>SSH server</strong> dan <strong>standard system utilities</strong>. Lingkungan desktop tidak wajib untuk server.</p>
+<p>Setelah masuk, perbarui sistem. Jalankan sebagai root (<code>su -</code>) atau gunakan <code>sudo</code> jika sudah terpasang.</p>
+<div class="code-block"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">apt</span> update
+<span class="tk-kw">apt</span> full-upgrade</code></pre></div>
+<figure>
+<a href="../images/home-server-terminal.webp"><img src="../images/home-server-terminal.webp" alt="Ilustrasi terminal berisi perintah apt update, apt full-upgrade, dan ip -4 addr" width="1200" height="630" loading="lazy" decoding="async"></a>
+<figcaption>Ilustrasi contoh perintah terminal, bukan tangkapan layar hasil praktik.</figcaption>
+</figure>
+<h2 id="akses-lewat-ssh">Akses lewat SSH</h2>
+<p>Cek alamat IP server, lalu hubungkan dari komputer lain di jaringan yang sama. Ganti nama pengguna dan alamat sesuai milik Anda.</p>
+<div class="code-block"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">ip</span> -4 addr        <span class="tk-com"># di server</span>
+<span class="tk-kw">ssh</span> nama@192.168.1.10   <span class="tk-com"># dari komputer lain</span></code></pre></div>
+<p>Atur reservasi DHCP di router supaya alamat server tidak berubah.</p>
+<h2 id="agar-tetap-menyala-saat-layar-ditutup">Agar tetap menyala saat layar ditutup</h2>
+<div class="code-block"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">mkdir</span> <span class="tk-opt">-p</span> /etc/systemd/logind.conf.d
+<span class="tk-kw">printf</span> <span class="tk-str">'[Login]\nHandleLidSwitch=ignore\nHandleLidSwitchExternalPower=ignore\n'</span> &gt; /etc/systemd/logind.conf.d/lid.conf
+<span class="tk-kw">reboot</span></code></pre></div>
+<p>Pastikan ventilasi tidak tertutup dan pantau suhu laptop.</p>
+<h2 id="langkah-berikutnya">Langkah berikutnya</h2>
+<p>Tambahkan <a href="../membuat-nas-sederhana-samba/">file sharing dengan Samba</a> dan <a href="../mengenal-dan-menggunakan-tailscale/">akses jarak jauh dengan Tailscale</a>. CasaOS bisa dicoba jika ingin antarmuka web.</p>
+    </div>
+  </div>
+</article>
+<section class="container related" aria-labelledby="related-title">
+  <h2 id="related-title">Artikel terkait</h2>
+  <ul class="post-grid">
+<li class="post-card" data-categories="linux-server personal-projects" data-search="membangun nas sederhana menggunakan samba di debian 13 dokumentasi membangun nas menggunakan samba di debian 13, mulai dari struktur penyimpanan hingga akses melalui windows dan tailscale. linux &amp; server personal projects debian samba nas linux file sharing tailscale spesifikasi konfigurasi instalasi samba struktur folder nas pengguna samba konfigurasi folder bersama memeriksa dan menjalankan layanan mengakses nas dari windows akses melalui tailscale penutup">
+  <article>
+    <a class="post-thumb" href="../membuat-nas-sederhana-samba/" tabindex="-1" aria-hidden="true"><img src="../../blog/images/samba-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+    <div class="post-info">
+      <p class="post-meta"><span class="post-cat">Linux &amp; Server</span><time datetime="2026-12-14">14 Desember 2026</time></p>
+      <h3><a href="../membuat-nas-sederhana-samba/">Membangun NAS Sederhana Menggunakan Samba di Debian 13</a></h3>
+      <p>Dokumentasi membangun NAS menggunakan Samba di Debian 13, mulai dari struktur penyimpanan hingga akses melalui Windows dan Tailscale.</p>
+      <a class="post-more" href="../membuat-nas-sederhana-samba/" aria-label="Read More: Membangun NAS Sederhana Menggunakan Samba di Debian 13">Read More <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+</li>
+<li class="post-card" data-categories="networking linux-server" data-search="mengenal dan menggunakan tailscale apa itu tailscale dan cara memakainya untuk mengakses server rumah dari luar tanpa port forwarding. networking linux &amp; server vpn wireguard remote access cara kerja singkat memasang di debian menghubungkan perangkat lain keamanan">
+  <article>
+    <a class="post-thumb" href="../mengenal-dan-menggunakan-tailscale/" tabindex="-1" aria-hidden="true"><img src="../../blog/images/tailscale-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+    <div class="post-info">
+      <p class="post-meta"><span class="post-cat">Networking</span><time datetime="2026-12-14">14 Desember 2026</time></p>
+      <h3><a href="../mengenal-dan-menggunakan-tailscale/">Mengenal dan Menggunakan Tailscale</a></h3>
+      <p>Apa itu Tailscale dan cara memakainya untuk mengakses server rumah dari luar tanpa port forwarding.</p>
+      <a class="post-more" href="../mengenal-dan-menggunakan-tailscale/" aria-label="Read More: Mengenal dan Menggunakan Tailscale">Read More <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+</li>
+<li class="post-card" data-categories="programming personal-projects" data-search="membangun website portfolio menggunakan html, css, dan javascript susunan website portfolio statis ini: semantic html, css responsif, javascript, gsap, lenis, dan blog statis. programming personal projects html css javascript gsap lenis seo struktur dengan html tampilan dengan css interaksi dengan javascript blog statis">
+  <article>
+    <a class="post-thumb" href="../membangun-website-portfolio-html-css-javascript/" tabindex="-1" aria-hidden="true"><img src="../../blog/images/portfolio-cover.webp" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+    <div class="post-info">
+      <p class="post-meta"><span class="post-cat">Programming</span><time datetime="2026-12-14">14 Desember 2026</time></p>
+      <h3><a href="../membangun-website-portfolio-html-css-javascript/">Membangun Website Portfolio Menggunakan HTML, CSS, dan JavaScript</a></h3>
+      <p>Susunan website portfolio statis ini: semantic HTML, CSS responsif, JavaScript, GSAP, Lenis, dan blog statis.</p>
+      <a class="post-more" href="../membangun-website-portfolio-html-css-javascript/" aria-label="Read More: Membangun Website Portfolio Menggunakan HTML, CSS, dan JavaScript">Read More <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+</li>
+  </ul>
+  <a class="button button-ghost" href="../"><span aria-hidden="true">←</span> Kembali ke Blog</a>
+</section>
+  </main>
+  <button class="back-to-top" type="button" aria-label="Kembali ke atas">↑</button>
+  <footer class="footer">
+    <div class="container footer-top">
+      <div><a class="brand" href="../../#home"><span class="brand-mark">A.</span><span>ARDIA<span class="brand-dot">.</span></span></a><p>Learn by doing. Build, troubleshoot, and improve.</p><p>Siswa TJKT, SMK Negeri 2 Pangkalpinang</p></div>
+      <nav class="footer-links" aria-label="Navigasi footer"><a href="../../#about">About</a><a href="../../#projects">Projects</a><a href="../../#skills">Skills</a><a href="../../#tools">Tools</a><a href="../../#experience">Experience</a><a href="../../#contact">Contact</a><a href="../../blog/" class="footer-blog-link">Blog</a></nav>
+      <nav class="footer-links" aria-label="Kontak"><a href="mailto:bintangardia2@gmail.com">Email</a><a href="https://github.com/Ardiafst" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://discord.com/users/966996099925676033" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://www.instagram.com/arlettta._/?hvrq=MXB5b3g4MzlldmVyeA==" target="_blank" rel="noopener noreferrer">Instagram</a></nav>
+    </div>
+    <p class="container footer-name" aria-hidden="true">Build. Fix. Learn.</p>
+    <div class="container footer-bottom"><span>© <span id="year"></span> Bintang Ardia Putra</span></div>
+  </footer>
+  <script defer src="../../vendor/gsap.min.js"></script>
+  <script defer src="../../vendor/ScrollTrigger.min.js"></script>
+  <script defer src="../../vendor/lenis.min.js"></script>
+  <script defer src="../../vendor/motion-15.0.2.min.js"></script>
+  <script defer src="../../blog/blog.js"></script>
+</body>
+</html>

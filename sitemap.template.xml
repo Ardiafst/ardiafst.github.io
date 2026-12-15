@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Ganti https://DOMAIN-ANDA dengan domain HTTPS yang benar sebelum diubah menjadi sitemap.xml. -->
-  <url>
-    <loc>https://DOMAIN-ANDA/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://DOMAIN-ANDA/</loc></url>
+  <url><loc>https://DOMAIN-ANDA/blog/</loc></url>
+  <url><loc>https://DOMAIN-ANDA/blog/membangun-home-server-debian-13/</loc></url>
+  <url><loc>https://DOMAIN-ANDA/blog/mengenal-dan-menggunakan-tailscale/</loc></url>
+  <url><loc>https://DOMAIN-ANDA/blog/membuat-nas-sederhana-samba/</loc></url>
+  <url><loc>https://DOMAIN-ANDA/blog/pengalaman-belajar-jaringan-komputer/</loc></url>
+  <url><loc>https://DOMAIN-ANDA/blog/membangun-website-portfolio-html-css-javascript/</loc></url>
 </urlset>

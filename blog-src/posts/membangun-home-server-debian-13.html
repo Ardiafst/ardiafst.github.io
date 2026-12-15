@@ -1,0 +1,51 @@
+<!--
+{
+  "title": "Membangun Home Server Menggunakan Debian 13",
+  "description": "Langkah dasar mengubah laptop lama menjadi server rumah dengan Debian 13: instalasi, SSH, dan layar tertutup.",
+  "date": "2026-12-14",
+  "order": 1,
+  "categories": [
+    "Linux & Server",
+    "Hardware",
+    "Personal Projects"
+  ],
+  "tags": [
+    "debian",
+    "ssh",
+    "casaos",
+    "laptop"
+  ],
+  "cover": "home-server-cover.webp",
+  "coverAlt": "Ilustrasi laptop lama dengan Debian 13 yang terhubung ke server rumah",
+  "verified": false
+}
+-->
+<p>Laptop lama masih bisa berguna sebagai server kecil untuk belajar Linux, berbagi file, dan mencoba layanan. Baterainya juga membantu saat listrik padam sebentar, asalkan kondisinya masih sehat.</p>
+<!-- CATATAN EDITOR (belum diverifikasi): tulis spesifikasi laptop yang dipakai, alasan memilihnya, dan kendala yang benar-benar dialami. -->
+<h2>Persiapan</h2>
+<ul><li>Laptop atau PC, sebaiknya dengan RAM minimal 2 GB.</li><li>Flashdisk untuk installer Debian 13 (Trixie) dari debian.org.</li><li>Kabel LAN ke router agar koneksi lebih stabil.</li><li>Cadangan data, karena instalasi dapat menghapus isi disk.</li></ul>
+<figure>
+<a href="../images/home-server-architecture.webp"><img src="../images/home-server-architecture.webp" alt="Diagram laptop klien terhubung lewat router LAN ke server Debian 13 dengan SSH, Samba, Tailscale, CasaOS, dan penyimpanan" width="1200" height="630" loading="lazy" decoding="async"></a>
+<figcaption>Ilustrasi: gambaran arsitektur home server beserta layanannya.</figcaption>
+</figure>
+<h2>Instalasi Debian</h2>
+<p>Boot dari flashdisk, ikuti installer, lalu pada pilihan software centang <strong>SSH server</strong> dan <strong>standard system utilities</strong>. Lingkungan desktop tidak wajib untuk server.</p>
+<p>Setelah masuk, perbarui sistem. Jalankan sebagai root (<code>su -</code>) atau gunakan <code>sudo</code> jika sudah terpasang.</p>
+<pre tabindex="0"><code>apt update
+apt full-upgrade</code></pre>
+<figure>
+<a href="../images/home-server-terminal.webp"><img src="../images/home-server-terminal.webp" alt="Ilustrasi terminal berisi perintah apt update, apt full-upgrade, dan ip -4 addr" width="1200" height="630" loading="lazy" decoding="async"></a>
+<figcaption>Ilustrasi contoh perintah terminal, bukan tangkapan layar hasil praktik.</figcaption>
+</figure>
+<h2>Akses lewat SSH</h2>
+<p>Cek alamat IP server, lalu hubungkan dari komputer lain di jaringan yang sama. Ganti nama pengguna dan alamat sesuai milik Anda.</p>
+<pre tabindex="0"><code>ip -4 addr        # di server
+ssh nama@192.168.1.10   # dari komputer lain</code></pre>
+<p>Atur reservasi DHCP di router supaya alamat server tidak berubah.</p>
+<h2>Agar tetap menyala saat layar ditutup</h2>
+<pre tabindex="0"><code>mkdir -p /etc/systemd/logind.conf.d
+printf '[Login]\nHandleLidSwitch=ignore\nHandleLidSwitchExternalPower=ignore\n' > /etc/systemd/logind.conf.d/lid.conf
+reboot</code></pre>
+<p>Pastikan ventilasi tidak tertutup dan pantau suhu laptop.</p>
+<h2>Langkah berikutnya</h2>
+<p>Tambahkan <a href="../membuat-nas-sederhana-samba/">file sharing dengan Samba</a> dan <a href="../mengenal-dan-menggunakan-tailscale/">akses jarak jauh dengan Tailscale</a>. CasaOS bisa dicoba jika ingin antarmuka web.</p>

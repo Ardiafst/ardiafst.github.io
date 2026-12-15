@@ -1,0 +1,148 @@
+<!--
+{
+  "title": "Membangun NAS Sederhana Menggunakan Samba di Debian 13",
+  "description": "Dokumentasi membangun NAS menggunakan Samba di Debian 13, mulai dari struktur penyimpanan hingga akses melalui Windows dan Tailscale.",
+  "date": "2026-12-14",
+  "order": 3,
+  "categories": [
+    "Linux & Server",
+    "Personal Projects"
+  ],
+  "tags": [
+    "debian",
+    "samba",
+    "nas",
+    "linux",
+    "file sharing",
+    "tailscale"
+  ],
+  "cover": "samba-cover.webp",
+  "coverAlt": "Ilustrasi server NAS dengan folder bersama",
+  "verified": false
+}
+-->
+
+<p>Dalam proyek home server ini, saya menggunakan Debian 13 sebagai sistem operasi server dan Samba sebagai layanan berbagi file melalui jaringan. Samba memungkinkan penyimpanan server diakses dari perangkat Windows maupun Linux menggunakan protokol SMB.</p>
+
+<p>Partisi penyimpanan data dipasang pada direktori <code>/mnt/nas</code>. Folder utama NAS berada di <code>/mnt/nas/NAS</code>.</p>
+
+<h2>Spesifikasi konfigurasi</h2>
+
+<ul>
+  <li>Sistem operasi: Debian 13</li>
+  <li>Layanan file sharing: Samba</li>
+  <li>Direktori penyimpanan: <code>/mnt/nas</code></li>
+  <li>Folder utama NAS: <code>/mnt/nas/NAS</code></li>
+  <li>Username Samba: <code>nasuser</code></li>
+  <li>Nama share: <code>NAS</code> dan <code>HDD</code></li>
+  <li>Alamat server lokal: <code>192.0.2.10</code></li>
+  <li>Format partisi data: NTFS</li>
+</ul>
+
+<figure>
+  <a href="../images/samba-storage.webp">
+    <img src="../images/samba-storage.webp" alt="Ilustrasi struktur folder penyimpanan NAS" width="1200" height="630" loading="lazy" decoding="async">
+  </a>
+  <figcaption>Ilustrasi struktur direktori penyimpanan NAS.</figcaption>
+</figure>
+
+<h2>Instalasi Samba</h2>
+
+<p>Samba dipasang melalui package manager Debian. Perintah berikut dijalankan menggunakan akun root.</p>
+
+<pre tabindex="0"><code>apt update
+apt install samba</code></pre>
+
+<h2>Struktur folder NAS</h2>
+
+<p>Folder utama NAS digunakan untuk mengelompokkan berbagai jenis file agar lebih mudah dikelola.</p>
+
+<pre tabindex="0"><code>/mnt/nas/NAS/
+|-- Documents/
+|-- Photos/
+|-- Videos/
+|-- Games/
+`-- Backup/</code></pre>
+
+<p>Penyimpanan menggunakan partisi NTFS yang dipasang pada direktori <code>/mnt/nas</code>. Pengaturan akses file mengikuti opsi permission saat partisi dipasang. Karena itu, konfigurasi ini tidak menggunakan pengaturan kepemilikan melalui <code>chown</code>.</p>
+
+<h2>Pengguna Samba</h2>
+
+<p>Akun yang digunakan untuk mengakses folder bersama adalah <code>nasuser</code>. Samba menggunakan kata sandi tersendiri untuk autentikasi pengguna.</p>
+
+<p>Jika akun Samba belum terdaftar, tambahkan menggunakan:</p>
+
+<pre tabindex="0"><code>smbpasswd -a nasuser</code></pre>
+
+<p>Untuk mengganti kata sandi akun Samba yang sudah terdaftar, gunakan:</p>
+
+<pre tabindex="0"><code>smbpasswd nasuser</code></pre>
+
+<h2>Konfigurasi folder bersama</h2>
+
+<p>Konfigurasi Samba disimpan dalam file <code>/etc/samba/smb.conf</code>. Pada server ini terdapat dua share, yaitu <code>NAS</code> dan <code>HDD</code>.</p>
+
+<p>Konfigurasi share NAS:</p>
+
+<pre tabindex="0"><code>[NAS]
+   path = /mnt/nas/NAS
+   valid users = nasuser
+   read only = no
+   force user = nasuser
+   create mask = 0664
+   directory mask = 0775</code></pre>
+
+<p>Konfigurasi tersebut menentukan direktori yang dibagikan, pengguna yang diizinkan, serta permission file dan folder yang dibuat melalui share.</p>
+
+<p>Selain share NAS, terdapat share HDD yang mengarah langsung ke direktori penyimpanan utama:</p>
+
+<pre tabindex="0"><code>[HDD]
+   path = /mnt/nas
+   valid users = nasuser</code></pre>
+
+<p>Share HDD memberikan akses ke direktori <code>/mnt/nas</code>, sedangkan share NAS hanya mengarah ke folder <code>/mnt/nas/NAS</code>.</p>
+
+<h2>Memeriksa dan menjalankan layanan</h2>
+
+<p>Setelah konfigurasi disimpan, periksa sintaks konfigurasi Samba menggunakan:</p>
+
+<pre tabindex="0"><code>testparm -s</code></pre>
+
+<p>Jika konfigurasi berhasil dimuat, jalankan ulang layanan Samba:</p>
+
+<pre tabindex="0"><code>systemctl restart smbd
+systemctl status smbd</code></pre>
+
+<h2>Mengakses NAS dari Windows</h2>
+
+<p>Perangkat Windows yang terhubung ke jaringan lokal dapat mengakses NAS melalui File Explorer. Masukkan alamat berikut pada address bar:</p>
+
+<pre tabindex="0"><code>\\192.0.2.10\NAS</code></pre>
+
+<p>Untuk mengakses seluruh direktori penyimpanan yang dibagikan melalui share HDD, gunakan:</p>
+
+<pre tabindex="0"><code>\\192.0.2.10\HDD</code></pre>
+
+<p>Ketika diminta kredensial, masukkan username <code>nasuser</code> dan kata sandi Samba yang telah dibuat.</p>
+
+<figure>
+  <a href="../images/samba-network.webp">
+    <img src="../images/samba-network.webp" alt="Ilustrasi laptop Windows terhubung ke server Debian melalui Samba" width="1200" height="630" loading="lazy" decoding="async">
+  </a>
+  <figcaption>Ilustrasi akses penyimpanan NAS dari perangkat Windows melalui jaringan lokal.</figcaption>
+</figure>
+
+<h2>Akses melalui Tailscale</h2>
+
+<p>Proyek home server ini juga menggunakan Tailscale untuk menghubungkan perangkat ke jaringan server dari luar jaringan rumah.</p>
+
+<p>Perangkat Windows dan server harus tergabung dalam tailnet Tailscale yang sama. Setelah koneksi aktif, NAS dapat diakses dari luar jaringan rumah melalui File Explorer menggunakan alamat Tailscale server.</p>
+
+<pre tabindex="0"><code>\\IP-TAILSCALE-SERVER\NAS</code></pre>
+
+<p>Ganti IP-TAILSCALE-SERVER dengan alamat Tailscale milik server. Cara ini memungkinkan akses SMB jarak jauh tanpa membuka port SMB langsung ke internet.</p>
+<h2>Penutup</h2>
+
+<p>Penggunaan Samba memungkinkan penyimpanan pada server Debian diakses dari perangkat lain melalui jaringan. Proyek ini menjadi salah satu pengalaman praktik dalam mempelajari administrasi Linux, pengelolaan penyimpanan, dan konfigurasi layanan jaringan.</p>
+
+<p>NAS bukan pengganti backup. Data penting tetap perlu memiliki salinan di media atau lokasi penyimpanan lain.</p>

@@ -1,0 +1,42 @@
+<!--
+{
+  "title": "Membangun Website Portfolio Menggunakan HTML, CSS, dan JavaScript",
+  "description": "Susunan website portfolio statis ini: semantic HTML, CSS responsif, JavaScript, GSAP, Lenis, dan blog statis.",
+  "date": "2026-12-14",
+  "order": 5,
+  "categories": [
+    "Programming",
+    "Personal Projects"
+  ],
+  "tags": [
+    "html",
+    "css",
+    "javascript",
+    "gsap",
+    "lenis",
+    "seo"
+  ],
+  "cover": "portfolio-cover.webp",
+  "coverAlt": "Ilustrasi laptop dan monitor eksternal untuk membangun website portfolio",
+  "verified": false
+}
+-->
+<p>Website portfolio ini dibuat sebagai halaman statis dengan HTML, CSS, dan JavaScript, tanpa database.</p>
+<!-- CATATAN EDITOR (belum diverifikasi): tulis proses pengerjaan, alat bantu yang dipakai, dan bagian mana yang dikerjakan sendiri. -->
+<h2>Struktur dengan HTML</h2>
+<p>Elemen semantik seperti <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, dan <code>article</code> memudahkan pembaca layar serta mesin pencari memahami halaman.</p>
+<figure>
+<a href="../images/portfolio-code.webp"><img src="../images/portfolio-code.webp" alt="Ilustrasi potongan kode index.html, style.css, dan script.js" width="1200" height="630" loading="lazy" decoding="async"></a>
+<figcaption>Ilustrasi editor kode untuk HTML, CSS, dan JavaScript.</figcaption>
+</figure>
+<h2>Tampilan dengan CSS</h2>
+<p>Warna disimpan sebagai variabel agar konsisten, sedangkan Grid, Flexbox, dan media query mengatur tata letak di berbagai ukuran layar.</p>
+<pre tabindex="0"><code>:root { --bg: #080D19; --text: #F1F5F9; --line: #243A56; }</code></pre>
+<h2>Interaksi dengan JavaScript</h2>
+<p>JavaScript menangani menu mobile dan dialog detail project. Animasi memakai GSAP dan smooth scroll memakai Lenis, dengan dukungan <code>prefers-reduced-motion</code>.</p>
+<figure>
+<a href="../images/portfolio-workspace.webp"><img src="../images/portfolio-workspace.webp" alt="Ilustrasi laptop dan monitor eksternal yang menampilkan website portfolio" width="1200" height="630" loading="lazy" decoding="async"></a>
+<figcaption>Ilustrasi alur pengembangan: menulis kode, memeriksa di browser, lalu memperbaiki.</figcaption>
+</figure>
+<h2>Blog statis</h2>
+<p>Artikel ditulis sebagai file HTML kecil, lalu sebuah skrip menyusun halaman daftar, halaman artikel, dan sitemap. Hasilnya tetap file statis yang bisa diunggah ke hosting apa pun.</p>

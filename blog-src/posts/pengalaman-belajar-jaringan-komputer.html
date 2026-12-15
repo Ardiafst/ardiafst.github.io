@@ -1,0 +1,46 @@
+<!--
+{
+  "title": "Pengalaman Belajar Jaringan Komputer",
+  "description": "Ringkasan materi jaringan yang dipelajari: IP addressing, VLAN, static routing, Packet Tracer, dan Winbox.",
+  "date": "2026-12-14",
+  "order": 4,
+  "categories": [
+    "Networking"
+  ],
+  "tags": [
+    "vlan",
+    "routing",
+    "cisco packet tracer",
+    "mikrotik",
+    "tjkt"
+  ],
+  "cover": "networking-cover.webp",
+  "coverAlt": "Ilustrasi topologi satu router, tiga switch, dan enam PC",
+  "verified": false
+}
+-->
+<p>Jaringan komputer adalah salah satu bidang yang dipelajari di jurusan TJKT, dengan latihan simulasi di Cisco Packet Tracer dan pengenalan MikroTik Winbox.</p>
+<!-- CATATAN EDITOR (belum diverifikasi): ceritakan awal belajar, bagian yang paling sulit, dan cara mengatasinya dengan kata-kata sendiri. -->
+<h2>IP addressing</h2>
+<p>Alamat IP dan subnet mask menentukan perangkat mana yang berada dalam satu jaringan. Pada <code>192.168.10.0/24</code>, alamat host yang dapat dipakai adalah .1 sampai .254.</p>
+<h2>VLAN</h2>
+<p>VLAN memisahkan satu switch fisik menjadi beberapa jaringan logis. Contoh pada switch Cisco:</p>
+<pre tabindex="0"><code>vlan 10
+ name LAB
+interface fa0/1
+ switchport mode access
+ switchport access vlan 10</code></pre>
+<figure>
+<a href="../images/networking-vlan.webp"><img src="../images/networking-vlan.webp" alt="Diagram switch dengan port yang dipisah ke VLAN 10 LAB dan VLAN lain" width="1200" height="630" loading="lazy" decoding="async"></a>
+<figcaption>Ilustrasi VLAN: satu switch fisik, beberapa jaringan logis.</figcaption>
+</figure>
+<h2>Static routing</h2>
+<p>Router perlu diberi tahu jalur menuju jaringan yang tidak terhubung langsung.</p>
+<pre tabindex="0"><code>ip route 192.168.20.0 255.255.255.0 10.0.0.2</code></pre>
+<figure>
+<a href="../images/networking-routing.webp"><img src="../images/networking-routing.webp" alt="Diagram static routing antara router R1 dan R2" width="1200" height="630" loading="lazy" decoding="async"></a>
+<figcaption>Ilustrasi static routing. R2 juga memerlukan rute balik ke 192.168.10.0/24.</figcaption>
+</figure>
+<h2>Kebiasaan saat troubleshooting</h2>
+<ol><li>Periksa kabel dan status interface.</li><li>Periksa IP, subnet, dan gateway.</li><li>Uji dengan <code>ping</code> dari yang terdekat ke yang terjauh.</li><li>Periksa VLAN dan tabel routing.</li></ol>
+<!-- CATATAN EDITOR (belum diverifikasi): tambahkan satu contoh kasus nyata dari latihan beserta solusinya. -->

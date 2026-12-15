@@ -464,3 +464,44 @@
     c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") setTimeout(() => fill(c)); });
   });
 })();
+
+/* Floating fill navbar: mengikuti hover/fokus, lalu kembali ke menu aktif. */
+(() => {
+  const list = document.querySelector(".nav-links");
+  if (!list) return;
+  const links = [...list.querySelectorAll(".nav-link")];
+  const fill = document.createElement("span");
+  fill.className = "nav-fill";
+  fill.setAttribute("aria-hidden", "true");
+  list.appendChild(fill);
+  let hovered = null;
+  let focused = null;
+
+  function move() {
+    const link = hovered || focused || list.querySelector(".nav-link.active");
+    if (!link || !link.offsetWidth) { fill.style.opacity = "0"; return; }
+    // Tombol "Let's Talk" sudah punya kotak sendiri, jadi tidak diberi ruang ekstra.
+    const boxed = link.classList.contains("nav-contact");
+    const x = boxed ? 0 : 10;
+    const y = boxed ? 0 : 4;
+    fill.style.width = link.offsetWidth + x * 2 + "px";
+    fill.style.height = link.offsetHeight + y * 2 + "px";
+    fill.style.transform = `translate(${link.offsetLeft - x}px, ${link.offsetTop - y}px)`;
+    fill.style.opacity = "1";
+  }
+
+  links.forEach((link) => {
+    link.addEventListener("pointerenter", () => { hovered = link; move(); });
+    link.addEventListener("focus", () => { focused = link.matches(":focus-visible") ? link : null; move(); });
+    link.addEventListener("blur", () => { focused = null; move(); });
+    new MutationObserver(move).observe(link, { attributes: true, attributeFilter: ["class"] });
+  });
+  list.addEventListener("pointerleave", () => { hovered = null; move(); });
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(move);
+    [list, ...links].forEach((el) => ro.observe(el));
+  } else window.addEventListener("resize", move);
+
+  move();
+  requestAnimationFrame(() => requestAnimationFrame(() => fill.classList.add("ready")));
+})();

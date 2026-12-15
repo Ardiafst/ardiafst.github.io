@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 # Tambahkan baris Sitemap setelah domain produksi ditetapkan.
+Sitemap: https://server.tail311e13.ts.net/sitemap.xml
