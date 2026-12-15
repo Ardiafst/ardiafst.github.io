@@ -81,3 +81,9 @@ Jalankan build juga setelah mengubah navbar atau footer di `index.html`, karena 
 ### Sebelum dipublikasikan
 - Selesaikan setiap komentar `CATATAN EDITOR` (tidak ikut diterbitkan), sesuaikan `date`, lalu ubah `"verified": true`.
 - Isi `siteUrl` di `blog-src/config.json` dengan domain HTTPS asli, lalu build. Ini membuat canonical, URL gambar absolut, `sitemap.xml`, dan baris Sitemap di `robots.txt`.
+
+## Revisi final — privasi IP, blok kode, empty state Blog
+- Artikel NAS memakai IP dokumentasi `192.0.2.10` (RFC 5737). Pembaca diminta menggantinya dengan IP LAN server masing-masing. Jangan menulis IP LAN asli di artikel.
+- Setiap blok kode di sumber artikel berbentuk `<pre data-lang="..."><code>...</code></pre>` dengan karakter `<`, `>`, `&` di-escape. `node blog-src/build.js` menghentikan build bila ada `<pre>` tanpa `<code>`.
+- Tombol Copy Code dibuat oleh `blog/blog.js` (Clipboard API dengan fallback `execCommand`, status untuk screen reader).
+- Empty state Blog (`#blog-empty`) memakai atribut `hidden` dan hanya dibuka saat hasil pencarian/filter kosong.

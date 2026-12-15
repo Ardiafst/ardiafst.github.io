@@ -115,8 +115,11 @@
       });
       buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === category)));
       $$(".post-grid").forEach((grid) => grid.classList.toggle("is-featured", !category && !words.length));
+      /* Empty state hanya tampil bila hasil benar-benar kosong. Atribut hidden menyembunyikannya
+         dari tampilan sekaligus dari screen reader. Daftar kosong juga disembunyikan. */
       if (empty) empty.hidden = shown > 0;
-      if (count) count.textContent = shown + " artikel";
+      $$(".post-grid").forEach((grid) => { grid.hidden = shown === 0; });
+      if (count) count.textContent = shown === 0 ? "0 artikel ditemukan" : shown + " artikel";
       const next = new URLSearchParams();
       if (input.value.trim()) next.set("q", input.value.trim());
       if (category) next.set("kategori", category);
@@ -131,34 +134,46 @@
 
   /* Copy-code buttons are created after the source article blocks are built. */
   const legacyCopy = (text) => {
+    const previous = document.activeElement;
     const area = document.createElement("textarea");
     area.value = text;
     area.setAttribute("readonly", "");
     area.style.cssText = "position:fixed;opacity:0";
     document.body.appendChild(area);
     area.select();
-    const ok = document.execCommand("copy");
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (error) {}
     area.remove();
+    if (previous && previous.focus) previous.focus({ preventScroll: true });
     return ok ? Promise.resolve() : Promise.reject(new Error("clipboard unavailable"));
   };
-  $$(".code-block").forEach((block) => {
+  $$(".code-block").forEach((block, index) => {
     const code = $("code", block), bar = $(".code-bar", block);
     if (!code || !bar) return;
+    const label = ($("span", bar) || {}).textContent || "kode";
     const button = document.createElement("button");
     button.type = "button";
     button.className = "copy-code";
     button.textContent = "Copy Code";
-    button.setAttribute("aria-live", "polite");
-    bar.appendChild(button);
+    button.setAttribute("aria-label", "Salin blok kode " + (index + 1) + " (" + label + ")");
+    /* Pesan status dibaca screen reader lewat region terpisah, bukan lewat teks tombol. */
+    const status = document.createElement("span");
+    status.className = "sr-only";
+    status.setAttribute("role", "status");
+    bar.append(button, status);
+    const setState = (text, state, ms) => {
+      button.textContent = text;
+      status.textContent = state === "ok" ? "Kode berhasil disalin" : state === "fail" ? "Kode gagal disalin, salin secara manual" : "";
+      button.classList.toggle("is-copied", state === "ok");
+      button.classList.toggle("is-failed", state === "fail");
+      clearTimeout(copyTimers.get(button));
+      copyTimers.delete(button);
+      if (state) copyTimers.set(button, setTimeout(() => setState("Copy Code", ""), ms || 1800));
+    };
     listen(button, "click", () => {
       const text = code.textContent;
-      const copy = navigator.clipboard ? navigator.clipboard.writeText(text).catch(() => legacyCopy(text)) : legacyCopy(text);
-      copy.then(() => {
-        button.textContent = "Tersalin";
-        clearTimeout(copyTimers.get(button));
-        const timer = setTimeout(() => { button.textContent = "Copy Code"; copyTimers.delete(button); }, 1800);
-        copyTimers.set(button, timer);
-      }, () => { button.textContent = "Gagal menyalin"; });
+      const copy = navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(text).catch(() => legacyCopy(text)) : legacyCopy(text);
+      copy.then(() => setState("Tersalin \u2713", "ok"), () => setState("Gagal menyalin", "fail", 3000));
     });
   });
 

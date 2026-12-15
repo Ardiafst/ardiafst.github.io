@@ -25,7 +25,7 @@
 <p>Alamat IP dan subnet mask menentukan perangkat mana yang berada dalam satu jaringan. Pada <code>192.168.10.0/24</code>, alamat host yang dapat dipakai adalah .1 sampai .254.</p>
 <h2>VLAN</h2>
 <p>VLAN memisahkan satu switch fisik menjadi beberapa jaringan logis. Contoh pada switch Cisco:</p>
-<pre tabindex="0"><code>vlan 10
+<pre tabindex="0" data-lang="cisco"><code>vlan 10
  name LAB
 interface fa0/1
  switchport mode access
@@ -36,7 +36,7 @@ interface fa0/1
 </figure>
 <h2>Static routing</h2>
 <p>Router perlu diberi tahu jalur menuju jaringan yang tidak terhubung langsung.</p>
-<pre tabindex="0"><code>ip route 192.168.20.0 255.255.255.0 10.0.0.2</code></pre>
+<pre tabindex="0" data-lang="cisco"><code>ip route 192.168.20.0 255.255.255.0 10.0.0.2</code></pre>
 <figure>
 <a href="../images/networking-routing.webp"><img src="../images/networking-routing.webp" alt="Diagram static routing antara router R1 dan R2" width="1200" height="630" loading="lazy" decoding="async"></a>
 <figcaption>Ilustrasi static routing. R2 juga memerlukan rute balik ke 192.168.10.0/24.</figcaption>

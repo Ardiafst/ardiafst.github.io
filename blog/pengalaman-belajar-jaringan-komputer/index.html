@@ -68,7 +68,7 @@
 <p>Alamat IP dan subnet mask menentukan perangkat mana yang berada dalam satu jaringan. Pada <code>192.168.10.0/24</code>, alamat host yang dapat dipakai adalah .1 sampai .254.</p>
 <h2 id="vlan">VLAN</h2>
 <p>VLAN memisahkan satu switch fisik menjadi beberapa jaringan logis. Contoh pada switch Cisco:</p>
-<div class="code-block"><div class="code-bar"><span>Cisco IOS</span></div><pre tabindex="0"><code><span class="tk-kw">vlan</span> <span class="tk-num">10</span>
+<div class="code-block" role="group" aria-label="Blok kode: Cisco IOS"><div class="code-bar"><span>Cisco IOS</span></div><pre tabindex="0"><code><span class="tk-kw">vlan</span> <span class="tk-num">10</span>
  <span class="tk-kw">name</span> LAB
 <span class="tk-kw">interface</span> fa0/<span class="tk-num">1</span>
  <span class="tk-kw">switchport</span> mode access
@@ -79,7 +79,7 @@
 </figure>
 <h2 id="static-routing">Static routing</h2>
 <p>Router perlu diberi tahu jalur menuju jaringan yang tidak terhubung langsung.</p>
-<div class="code-block"><div class="code-bar"><span>Cisco IOS</span></div><pre tabindex="0"><code><span class="tk-kw">ip</span> route <span class="tk-num">192.168.20.0</span> <span class="tk-num">255.255.255.0</span> <span class="tk-num">10.0.0.2</span></code></pre></div>
+<div class="code-block" role="group" aria-label="Blok kode: Cisco IOS"><div class="code-bar"><span>Cisco IOS</span></div><pre tabindex="0"><code><span class="tk-kw">ip</span> route <span class="tk-num">192.168.20.0</span> <span class="tk-num">255.255.255.0</span> <span class="tk-num">10.0.0.2</span></code></pre></div>
 <figure>
 <a href="../images/networking-routing.webp"><img src="../images/networking-routing.webp" alt="Diagram static routing antara router R1 dan R2" width="1200" height="630" loading="lazy" decoding="async"></a>
 <figcaption>Ilustrasi static routing. R2 juga memerlukan rute balik ke 192.168.10.0/24.</figcaption>

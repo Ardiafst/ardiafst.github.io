@@ -72,13 +72,13 @@
 </figure>
 <h2 id="memasang-di-debian">Memasang di Debian</h2>
 <p>Skrip resmi berikut dapat diperiksa dulu isinya sebelum dijalankan. Jalankan sebagai root.</p>
-<div class="code-block"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">apt</span> install curl
+<div class="code-block" role="group" aria-label="Blok kode: Bash"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">apt</span> install curl
 <span class="tk-kw">curl</span> <span class="tk-opt">-fsSL</span> https://tailscale.com/install.sh | <span class="tk-kw">sh</span>
 <span class="tk-kw">tailscale</span> up</code></pre></div>
 <p>Buka tautan yang muncul untuk login.</p>
 <h2 id="menghubungkan-perangkat-lain">Menghubungkan perangkat lain</h2>
 <p>Pasang aplikasi Tailscale di laptop atau ponsel, masuk dengan akun yang sama, lalu cek perangkat dan alamatnya.</p>
-<div class="code-block"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">tailscale</span> status
+<div class="code-block" role="group" aria-label="Blok kode: Bash"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">tailscale</span> status
 <span class="tk-kw">tailscale</span> ip -4</code></pre></div>
 <p>Gunakan alamat tersebut untuk SSH atau membuka folder Samba.</p>
 <figure>

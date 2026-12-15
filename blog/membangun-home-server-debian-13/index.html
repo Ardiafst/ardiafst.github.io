@@ -73,7 +73,7 @@
 <h2 id="instalasi-debian">Instalasi Debian</h2>
 <p>Boot dari flashdisk, ikuti installer, lalu pada pilihan software centang <strong>SSH server</strong> dan <strong>standard system utilities</strong>. Lingkungan desktop tidak wajib untuk server.</p>
 <p>Setelah masuk, perbarui sistem. Jalankan sebagai root (<code>su -</code>) atau gunakan <code>sudo</code> jika sudah terpasang.</p>
-<div class="code-block"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">apt</span> update
+<div class="code-block" role="group" aria-label="Blok kode: Bash"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">apt</span> update
 <span class="tk-kw">apt</span> full-upgrade</code></pre></div>
 <figure>
 <a href="../images/home-server-terminal.webp"><img src="../images/home-server-terminal.webp" alt="Ilustrasi terminal berisi perintah apt update, apt full-upgrade, dan ip -4 addr" width="1200" height="630" loading="lazy" decoding="async"></a>
@@ -81,11 +81,11 @@
 </figure>
 <h2 id="akses-lewat-ssh">Akses lewat SSH</h2>
 <p>Cek alamat IP server, lalu hubungkan dari komputer lain di jaringan yang sama. Ganti nama pengguna dan alamat sesuai milik Anda.</p>
-<div class="code-block"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">ip</span> -4 addr        <span class="tk-com"># di server</span>
+<div class="code-block" role="group" aria-label="Blok kode: Bash"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">ip</span> -4 addr        <span class="tk-com"># di server</span>
 <span class="tk-kw">ssh</span> nama@192.168.1.10   <span class="tk-com"># dari komputer lain</span></code></pre></div>
 <p>Atur reservasi DHCP di router supaya alamat server tidak berubah.</p>
 <h2 id="agar-tetap-menyala-saat-layar-ditutup">Agar tetap menyala saat layar ditutup</h2>
-<div class="code-block"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">mkdir</span> <span class="tk-opt">-p</span> /etc/systemd/logind.conf.d
+<div class="code-block" role="group" aria-label="Blok kode: Bash"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">mkdir</span> <span class="tk-opt">-p</span> /etc/systemd/logind.conf.d
 <span class="tk-kw">printf</span> <span class="tk-str">'[Login]\nHandleLidSwitch=ignore\nHandleLidSwitchExternalPower=ignore\n'</span> &gt; /etc/systemd/logind.conf.d/lid.conf
 <span class="tk-kw">reboot</span></code></pre></div>
 <p>Pastikan ventilasi tidak tertutup dan pantau suhu laptop.</p>

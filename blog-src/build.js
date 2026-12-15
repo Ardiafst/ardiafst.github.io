@@ -16,6 +16,7 @@ const posts = fs.readdirSync(path.join(__dirname, "posts")).filter((f) => f.ends
   if (!m) throw new Error(file + ": blok data JSON di awal file tidak ditemukan");
   const p = Object.assign(JSON.parse(m[1]), { slug: file.replace(/\.html$/, ""), body: m[2].replace(/<!--[\s\S]*?-->\s*/g, "").trim() }); // komentar = catatan editor, tidak diterbitkan
   p.categories.forEach((c) => { if (!cfg.categories.includes(c)) throw new Error(file + ": kategori tidak dikenal: " + c); });
+  assertCode(file, p.body);
   return p;
 }).sort((a, b) => b.date.localeCompare(a.date) || (a.order || 0) - (b.order || 0));
 
@@ -27,7 +28,7 @@ const readingTime = (html) => {
 
 /* Syntax highlighting saat build. Teks kode tidak diubah, hanya dibungkus <span>.
    Bahasa bisa ditentukan lewat <pre data-lang="bash|css|js|html|ini|cisco">, selain itu ditebak. */
-const LANG = { bash: "Bash", css: "CSS", js: "JavaScript", html: "HTML", ini: "Konfigurasi", cisco: "Cisco IOS", text: "Teks" };
+const LANG = { bash: "Bash", css: "CSS", js: "JavaScript", html: "HTML", ini: "Konfigurasi", cisco: "Cisco IOS", path: "Path Windows", tree: "Struktur Folder", text: "Teks" };
 const RULES = {
   bash: [["com", /(?<=^|\s)#.*/], ["str", /'[^']*'|"(?:\\.|[^"\\])*"/], ["kw", /(?<=^[ \t]*(?:sudo )?|\| *)(?:apt|mkdir|chown|chmod|printf|reboot|ssh|ip|systemctl|testparm|smbpasswd|tailscale|curl|sh|su|cd|ls|cp|mv|nano|mount|git|node|python3?)(?![\w-])/], ["opt", /(?<=\s)--?[A-Za-z][\w-]*/]],
   cisco: [["com", /^[ \t]*!.*/], ["kw", /(?<=^[ \t]*)(?:no |enable|configure|vlan|name|interface|switchport|ip|encapsulation|hostname|exit|end|show|write)\b/], ["num", /\b\d+(?:[./]\d+)*\b/]],
@@ -57,8 +58,14 @@ function highlight(code, lang) {
 }
 const codeBlocks = (html) => html.replace(/<pre\b([^>]*)><code\b[^>]*>([\s\S]*?)<\/code><\/pre>/g, (_, attr, raw) => {
   const code = decode(raw), lang = (attr.match(/data-lang="([\w-]+)"/) || [])[1] || guessLang(code);
-  return `<div class="code-block"><div class="code-bar"><span>${LANG[lang] || esc(lang)}</span></div><pre tabindex="0"><code>${highlight(code, lang)}</code></pre></div>`;
+  const label = LANG[lang] || esc(lang);
+  return `<div class="code-block" role="group" aria-label="Blok kode: ${label}"><div class="code-bar"><span>${label}</span></div><pre tabindex="0"><code>${highlight(code, lang)}</code></pre></div>`;
 });
+/* Pengaman: setiap <pre> harus berbentuk <pre><code>. Blok yang rusak menghentikan build. */
+function assertCode(file, html) {
+  const pre = (html.match(/<pre\b/g) || []).length, ok = (html.match(/<pre\b[^>]*><code\b[^>]*>[\s\S]*?<\/code><\/pre>/g) || []).length;
+  if (pre !== ok) throw new Error(file + ": ada <pre> tanpa <code> di dalamnya");
+}
 
 /* Header dan footer diambil dari index.html agar selalu sama dengan portofolio. */
 function shared(tag, cls, up) {
@@ -164,7 +171,7 @@ write("blog/index.html", page({
   <ul class="post-grid is-featured">
 ${posts.map((p) => card(p, "", "../", 3)).join("\n")}
   </ul>
-  <div class="blog-empty" hidden><p>Tidak ada artikel yang cocok. Coba kata lain atau pilih kategori Semua.</p><button type="button" class="button button-ghost" id="blog-reset">Hapus pencarian dan filter</button></div>
+  <div class="blog-empty" id="blog-empty" hidden><p>Tidak ada artikel yang cocok. Coba kata lain atau pilih kategori Semua.</p><button type="button" class="button button-ghost" id="blog-reset">Hapus pencarian dan filter</button></div>
 </section>`
 }));
 

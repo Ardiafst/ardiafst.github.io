@@ -31,7 +31,7 @@
 <h2>Instalasi Debian</h2>
 <p>Boot dari flashdisk, ikuti installer, lalu pada pilihan software centang <strong>SSH server</strong> dan <strong>standard system utilities</strong>. Lingkungan desktop tidak wajib untuk server.</p>
 <p>Setelah masuk, perbarui sistem. Jalankan sebagai root (<code>su -</code>) atau gunakan <code>sudo</code> jika sudah terpasang.</p>
-<pre tabindex="0"><code>apt update
+<pre tabindex="0" data-lang="bash"><code>apt update
 apt full-upgrade</code></pre>
 <figure>
 <a href="../images/home-server-terminal.webp"><img src="../images/home-server-terminal.webp" alt="Ilustrasi terminal berisi perintah apt update, apt full-upgrade, dan ip -4 addr" width="1200" height="630" loading="lazy" decoding="async"></a>
@@ -39,12 +39,12 @@ apt full-upgrade</code></pre>
 </figure>
 <h2>Akses lewat SSH</h2>
 <p>Cek alamat IP server, lalu hubungkan dari komputer lain di jaringan yang sama. Ganti nama pengguna dan alamat sesuai milik Anda.</p>
-<pre tabindex="0"><code>ip -4 addr        # di server
+<pre tabindex="0" data-lang="bash"><code>ip -4 addr        # di server
 ssh nama@192.168.1.10   # dari komputer lain</code></pre>
 <p>Atur reservasi DHCP di router supaya alamat server tidak berubah.</p>
 <h2>Agar tetap menyala saat layar ditutup</h2>
-<pre tabindex="0"><code>mkdir -p /etc/systemd/logind.conf.d
-printf '[Login]\nHandleLidSwitch=ignore\nHandleLidSwitchExternalPower=ignore\n' > /etc/systemd/logind.conf.d/lid.conf
+<pre tabindex="0" data-lang="bash"><code>mkdir -p /etc/systemd/logind.conf.d
+printf '[Login]\nHandleLidSwitch=ignore\nHandleLidSwitchExternalPower=ignore\n' &gt; /etc/systemd/logind.conf.d/lid.conf
 reboot</code></pre>
 <p>Pastikan ventilasi tidak tertutup dan pantau suhu laptop.</p>
 <h2>Langkah berikutnya</h2>

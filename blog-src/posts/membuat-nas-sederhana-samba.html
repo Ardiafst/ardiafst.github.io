@@ -35,9 +35,14 @@
   <li>Folder utama NAS: <code>/mnt/nas/NAS</code></li>
   <li>Username Samba: <code>nasuser</code></li>
   <li>Nama share: <code>NAS</code> dan <code>HDD</code></li>
-  <li>Alamat server lokal: <code>192.0.2.10</code></li>
+  <li>Alamat server lokal (contoh): <code>192.0.2.10</code></li>
   <li>Format partisi data: NTFS</li>
 </ul>
+
+<div class="note" role="note">
+  <p><strong>Catatan tentang alamat IP.</strong> Pada artikel ini alamat server ditulis sebagai <code>192.0.2.10</code>. Alamat tersebut adalah IP contoh khusus untuk dokumentasi (blok TEST-NET-1, RFC 5737) dan tidak dipakai di jaringan sungguhan. Ganti dengan IP LAN server Anda sendiri. Alamat itu dapat dilihat di server dengan perintah berikut:</p>
+  <pre tabindex="0" data-lang="bash"><code>ip -4 addr</code></pre>
+</div>
 
 <figure>
   <a href="../images/samba-storage.webp">
@@ -50,14 +55,14 @@
 
 <p>Samba dipasang melalui package manager Debian. Perintah berikut dijalankan menggunakan akun root.</p>
 
-<pre tabindex="0"><code>apt update
+<pre tabindex="0" data-lang="bash"><code>apt update
 apt install samba</code></pre>
 
 <h2>Struktur folder NAS</h2>
 
 <p>Folder utama NAS digunakan untuk mengelompokkan berbagai jenis file agar lebih mudah dikelola.</p>
 
-<pre tabindex="0"><code>/mnt/nas/NAS/
+<pre tabindex="0" data-lang="tree"><code>/mnt/nas/NAS/
 |-- Documents/
 |-- Photos/
 |-- Videos/
@@ -72,11 +77,11 @@ apt install samba</code></pre>
 
 <p>Jika akun Samba belum terdaftar, tambahkan menggunakan:</p>
 
-<pre tabindex="0"><code>smbpasswd -a nasuser</code></pre>
+<pre tabindex="0" data-lang="bash"><code>smbpasswd -a nasuser</code></pre>
 
 <p>Untuk mengganti kata sandi akun Samba yang sudah terdaftar, gunakan:</p>
 
-<pre tabindex="0"><code>smbpasswd nasuser</code></pre>
+<pre tabindex="0" data-lang="bash"><code>smbpasswd nasuser</code></pre>
 
 <h2>Konfigurasi folder bersama</h2>
 
@@ -84,7 +89,7 @@ apt install samba</code></pre>
 
 <p>Konfigurasi share NAS:</p>
 
-<pre tabindex="0"><code>[NAS]
+<pre tabindex="0" data-lang="ini"><code>[NAS]
    path = /mnt/nas/NAS
    valid users = nasuser
    read only = no
@@ -96,7 +101,7 @@ apt install samba</code></pre>
 
 <p>Selain share NAS, terdapat share HDD yang mengarah langsung ke direktori penyimpanan utama:</p>
 
-<pre tabindex="0"><code>[HDD]
+<pre tabindex="0" data-lang="ini"><code>[HDD]
    path = /mnt/nas
    valid users = nasuser</code></pre>
 
@@ -106,22 +111,22 @@ apt install samba</code></pre>
 
 <p>Setelah konfigurasi disimpan, periksa sintaks konfigurasi Samba menggunakan:</p>
 
-<pre tabindex="0"><code>testparm -s</code></pre>
+<pre tabindex="0" data-lang="bash"><code>testparm -s</code></pre>
 
 <p>Jika konfigurasi berhasil dimuat, jalankan ulang layanan Samba:</p>
 
-<pre tabindex="0"><code>systemctl restart smbd
+<pre tabindex="0" data-lang="bash"><code>systemctl restart smbd
 systemctl status smbd</code></pre>
 
 <h2>Mengakses NAS dari Windows</h2>
 
-<p>Perangkat Windows yang terhubung ke jaringan lokal dapat mengakses NAS melalui File Explorer. Masukkan alamat berikut pada address bar:</p>
+<p>Perangkat Windows yang terhubung ke jaringan lokal dapat mengakses NAS melalui File Explorer. Masukkan alamat berikut pada address bar. Ganti <code>192.0.2.10</code> dengan IP LAN server Anda:</p>
 
-<pre tabindex="0"><code>\\192.0.2.10\NAS</code></pre>
+<pre tabindex="0" data-lang="path"><code>\\192.0.2.10\NAS</code></pre>
 
 <p>Untuk mengakses seluruh direktori penyimpanan yang dibagikan melalui share HDD, gunakan:</p>
 
-<pre tabindex="0"><code>\\192.0.2.10\HDD</code></pre>
+<pre tabindex="0" data-lang="path"><code>\\192.0.2.10\HDD</code></pre>
 
 <p>Ketika diminta kredensial, masukkan username <code>nasuser</code> dan kata sandi Samba yang telah dibuat.</p>
 

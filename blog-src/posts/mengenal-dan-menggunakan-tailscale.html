@@ -27,13 +27,13 @@
 </figure>
 <h2>Memasang di Debian</h2>
 <p>Skrip resmi berikut dapat diperiksa dulu isinya sebelum dijalankan. Jalankan sebagai root.</p>
-<pre tabindex="0"><code>apt install curl
+<pre tabindex="0" data-lang="bash"><code>apt install curl
 curl -fsSL https://tailscale.com/install.sh | sh
 tailscale up</code></pre>
 <p>Buka tautan yang muncul untuk login.</p>
 <h2>Menghubungkan perangkat lain</h2>
 <p>Pasang aplikasi Tailscale di laptop atau ponsel, masuk dengan akun yang sama, lalu cek perangkat dan alamatnya.</p>
-<pre tabindex="0"><code>tailscale status
+<pre tabindex="0" data-lang="bash"><code>tailscale status
 tailscale ip -4</code></pre>
 <p>Gunakan alamat tersebut untuk SSH atau membuka folder Samba.</p>
 <figure>

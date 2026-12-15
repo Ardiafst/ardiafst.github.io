@@ -76,9 +76,14 @@
   <li>Folder utama NAS: <code>/mnt/nas/NAS</code></li>
   <li>Username Samba: <code>nasuser</code></li>
   <li>Nama share: <code>NAS</code> dan <code>HDD</code></li>
-  <li>Alamat server lokal: <code>192.0.2.10</code></li>
+  <li>Alamat server lokal (contoh): <code>192.0.2.10</code></li>
   <li>Format partisi data: NTFS</li>
 </ul>
+
+<div class="note" role="note">
+  <p><strong>Catatan tentang alamat IP.</strong> Pada artikel ini alamat server ditulis sebagai <code>192.0.2.10</code>. Alamat tersebut adalah IP contoh khusus untuk dokumentasi (blok TEST-NET-1, RFC 5737) dan tidak dipakai di jaringan sungguhan. Ganti dengan IP LAN server Anda sendiri. Alamat itu dapat dilihat di server dengan perintah berikut:</p>
+  <div class="code-block" role="group" aria-label="Blok kode: Bash"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">ip</span> -4 addr</code></pre></div>
+</div>
 
 <figure>
   <a href="../images/samba-storage.webp">
@@ -91,14 +96,14 @@
 
 <p>Samba dipasang melalui package manager Debian. Perintah berikut dijalankan menggunakan akun root.</p>
 
-<div class="code-block"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">apt</span> update
+<div class="code-block" role="group" aria-label="Blok kode: Bash"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">apt</span> update
 <span class="tk-kw">apt</span> install samba</code></pre></div>
 
 <h2 id="struktur-folder-nas">Struktur folder NAS</h2>
 
 <p>Folder utama NAS digunakan untuk mengelompokkan berbagai jenis file agar lebih mudah dikelola.</p>
 
-<div class="code-block"><div class="code-bar"><span>Teks</span></div><pre tabindex="0"><code>/mnt/nas/NAS/
+<div class="code-block" role="group" aria-label="Blok kode: Struktur Folder"><div class="code-bar"><span>Struktur Folder</span></div><pre tabindex="0"><code>/mnt/nas/NAS/
 |-- Documents/
 |-- Photos/
 |-- Videos/
@@ -113,11 +118,11 @@
 
 <p>Jika akun Samba belum terdaftar, tambahkan menggunakan:</p>
 
-<div class="code-block"><div class="code-bar"><span>Teks</span></div><pre tabindex="0"><code>smbpasswd -a nasuser</code></pre></div>
+<div class="code-block" role="group" aria-label="Blok kode: Bash"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">smbpasswd</span> <span class="tk-opt">-a</span> nasuser</code></pre></div>
 
 <p>Untuk mengganti kata sandi akun Samba yang sudah terdaftar, gunakan:</p>
 
-<div class="code-block"><div class="code-bar"><span>Teks</span></div><pre tabindex="0"><code>smbpasswd nasuser</code></pre></div>
+<div class="code-block" role="group" aria-label="Blok kode: Bash"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">smbpasswd</span> nasuser</code></pre></div>
 
 <h2 id="konfigurasi-folder-bersama">Konfigurasi folder bersama</h2>
 
@@ -125,7 +130,7 @@
 
 <p>Konfigurasi share NAS:</p>
 
-<div class="code-block"><div class="code-bar"><span>Konfigurasi</span></div><pre tabindex="0"><code><span class="tk-kw">[NAS]</span>
+<div class="code-block" role="group" aria-label="Blok kode: Konfigurasi"><div class="code-bar"><span>Konfigurasi</span></div><pre tabindex="0"><code><span class="tk-kw">[NAS]</span>
 <span class="tk-opt">   path</span> = /mnt/nas/NAS
 <span class="tk-opt">   valid users</span> = nasuser
 <span class="tk-opt">   read only</span> = no
@@ -137,7 +142,7 @@
 
 <p>Selain share NAS, terdapat share HDD yang mengarah langsung ke direktori penyimpanan utama:</p>
 
-<div class="code-block"><div class="code-bar"><span>Konfigurasi</span></div><pre tabindex="0"><code><span class="tk-kw">[HDD]</span>
+<div class="code-block" role="group" aria-label="Blok kode: Konfigurasi"><div class="code-bar"><span>Konfigurasi</span></div><pre tabindex="0"><code><span class="tk-kw">[HDD]</span>
 <span class="tk-opt">   path</span> = /mnt/nas
 <span class="tk-opt">   valid users</span> = nasuser</code></pre></div>
 
@@ -147,22 +152,22 @@
 
 <p>Setelah konfigurasi disimpan, periksa sintaks konfigurasi Samba menggunakan:</p>
 
-<div class="code-block"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">testparm</span> <span class="tk-opt">-s</span></code></pre></div>
+<div class="code-block" role="group" aria-label="Blok kode: Bash"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">testparm</span> <span class="tk-opt">-s</span></code></pre></div>
 
 <p>Jika konfigurasi berhasil dimuat, jalankan ulang layanan Samba:</p>
 
-<div class="code-block"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">systemctl</span> restart smbd
+<div class="code-block" role="group" aria-label="Blok kode: Bash"><div class="code-bar"><span>Bash</span></div><pre tabindex="0"><code><span class="tk-kw">systemctl</span> restart smbd
 <span class="tk-kw">systemctl</span> status smbd</code></pre></div>
 
 <h2 id="mengakses-nas-dari-windows">Mengakses NAS dari Windows</h2>
 
-<p>Perangkat Windows yang terhubung ke jaringan lokal dapat mengakses NAS melalui File Explorer. Masukkan alamat berikut pada address bar:</p>
+<p>Perangkat Windows yang terhubung ke jaringan lokal dapat mengakses NAS melalui File Explorer. Masukkan alamat berikut pada address bar. Ganti <code>192.0.2.10</code> dengan IP LAN server Anda:</p>
 
-<div class="code-block"><div class="code-bar"><span>Teks</span></div><pre tabindex="0"><code>\\192.0.2.10\NAS</code></pre></div>
+<div class="code-block" role="group" aria-label="Blok kode: Path Windows"><div class="code-bar"><span>Path Windows</span></div><pre tabindex="0"><code>\\192.0.2.10\NAS</code></pre></div>
 
 <p>Untuk mengakses seluruh direktori penyimpanan yang dibagikan melalui share HDD, gunakan:</p>
 
-<div class="code-block"><div class="code-bar"><span>Teks</span></div><pre tabindex="0"><code>\\192.0.2.10\HDD</code></pre></div>
+<div class="code-block" role="group" aria-label="Blok kode: Path Windows"><div class="code-bar"><span>Path Windows</span></div><pre tabindex="0"><code>\\192.0.2.10\HDD</code></pre></div>
 
 <p>Ketika diminta kredensial, masukkan username <code>nasuser</code> dan kata sandi Samba yang telah dibuat.</p>
 
@@ -179,7 +184,7 @@
 
 <p>Perangkat Windows dan server harus tergabung dalam tailnet Tailscale yang sama. Setelah koneksi aktif, NAS dapat diakses dari luar jaringan rumah melalui File Explorer menggunakan alamat Tailscale server.</p>
 
-<div class="code-block"><div class="code-bar"><span>Teks</span></div><pre tabindex="0"><code>\\IP-TAILSCALE-SERVER\NAS</code></pre></div>
+<div class="code-block" role="group" aria-label="Blok kode: Teks"><div class="code-bar"><span>Teks</span></div><pre tabindex="0"><code>\\IP-TAILSCALE-SERVER\NAS</code></pre></div>
 
 <p>Ganti IP-TAILSCALE-SERVER dengan alamat Tailscale milik server. Cara ini memungkinkan akses SMB jarak jauh tanpa membuka port SMB langsung ke internet.</p>
 <h2 id="penutup">Penutup</h2>
